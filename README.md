@@ -1,4 +1,4 @@
 # Мой первый проект 
 ## Проект
 Этот репозиторий является каркасом для будущего веб-приложения. 
-## Ссылки - [Публичная страница на GitHub Pages](https://SoBeastpro.github.io/Syte.practice/)
+## Ссылки - [Публичная страница на GitHub Pages](https://SoBeastpro.github.io/Site.practice/)

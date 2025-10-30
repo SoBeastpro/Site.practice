@@ -1,17 +1,22 @@
 /* ===== БАЗОВЫЕ СТИЛИ ===== */
+
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    color: #212529 !important; /* или ваш цвет текста */
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
 }
+
+
+
 
 /* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
 /* ИЗМЕНЕНИЕ: Добавили CSS Grid для основного макета страницы */
 .page-container {
-    max-width: 1200px;
-    margin: 0 auto;
     background: white;
     min-height: 100vh;
     box-shadow: 0 0 30px rgba(0,0,0,0.1);
@@ -30,7 +35,7 @@ body {
     background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 30px !important;
     font-size: 28px;
     font-weight: 300;
     letter-spacing: 2px;
@@ -129,66 +134,14 @@ main.content {
     font-size: 16px;
     line-height: 1.8;
 }
-
-/* ===== НАВЫКИ ===== */
-/* ИЗМЕНЕНИЕ: Добавили CSS Grid для навыков */
-/* ===== ПРОГРЕСС-БАРЫ НАВЫКОВ ===== */
-.skills-section {
-  margin: 40px 0;
+.about-me h2 {
+  font-weight: 700 !important; /* или 500, если хотите чуть жирнее */
+  margin: 0 0 10px 0 !important; /* если нужно пространство под заголовком */
+  font-size: 20px !important;
+  line-height: 2 !important;
+  color: inherit !important;
 }
 
-.skill-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-  gap: 15px;
-}
-
-.skill-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: #2c3e50;
-  min-width: 120px;
-  white-space: nowrap;
-}
-
-.skill-percentage {
-  font-size: 14px;
-  color: #7f8c8d;
-  width: 40px;
-  text-align: right;
-}
-
-.progress-bar {
-  flex-grow: 1;
-  height: 10px;
-  background-color: #e0e0e0;
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.6s ease;
-}
-
-.progress-fill.html-css {
-  background: linear-gradient(90deg, #007BFF, #4facfe);
-}
-
-.progress-fill.javascript {
-  background: linear-gradient(90deg, #28a745, #4ade80);
-}
-
-.progress-fill.bootstrap {
-  background: linear-gradient(90deg, #17a2b8, #00f2fe);
-}
-
-.progress-fill.python{
-  background: linear-gradient(90deg, #027120, #2fc409d7);
-}
 
 /* ===== ОПЫТ РАБОТЫ ===== */
 .experience-section {
@@ -633,51 +586,7 @@ video {
   color: #f39c12;
 }
 
-/* Текущие курсы */
-.courses-list {
-  margin-top: 20px;
-}
 
-.course-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.course-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: #2c3e50;
-  min-width: 120px;
-  white-space: nowrap;
-}
-
-.course-progress {
-  flex-grow: 1;
-  height: 10px;
-  background-color: #e0e0e0;
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
-}
-
-.course-progress .progress-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.6s ease;
-}
-
-.course-progress .progress-fill {
-  background: linear-gradient(90deg, #007BFF, #4facfe);
-}
-
-.course-percent {
-  font-size: 14px;
-  color: #7f8c8d;
-  width: 40px;
-  text-align: right;
-}
 
 /* Кнопка "Добавить запись" */
 .add-entry {
@@ -949,3 +858,51 @@ video {
     padding: 12px;
   }
 }
+.btn-outline-success {
+  border-color: #198754;
+  color: #198754;
+}
+.btn-outline-success:hover {
+  background-color: #198754;
+  color: white;
+}
+
+/* Единый фон для header, navbar и footer */
+.bg-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+}
+
+/* Стили ссылок навбара */
+.nav-link.nav-hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.nav-link.nav-hover:hover {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+/* Активная ссылка (если нужно) */
+.nav-link.nav-hover.active {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Цвет иконки "бургер" на тёмном фоне */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.bg-navbar {
+  background: linear-gradient(135deg, #121b23 0%, #34495e 100%) !important;
+}
+.bg-header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+    }
