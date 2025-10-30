@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — Семестровая работа</title>
+  <link rel="stylesheet" href="../style/styles.css" />
+</head>
+<body>
+  <div class="page-container">
+    <header class="header">
+      <h1>Семестровая работа</h1>
+    </header>
+
+    <nav class="navigation">
+      <ul class="navigation-list">
+        <li class="navigation-item">
+          <a class="navigation-link" href="../index.html">Главная</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="projects.html">Проекты</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="diary.html">Дневник</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="contacts.html">Контакты</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <section class="contacts-section">
+        <h2 class="section-title">Свяжитесь со мной</h2>
+
+        <!-- Контактная форма -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Имя:</label>
+            <input type="text" id="name" name="name" required minlength="2" placeholder="Ваше имя">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="email@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Сообщение:</label>
+            <textarea id="message" name="message" rows="4" required minlength="10" placeholder="Напишите ваше сообщение..."></textarea>
+          </div>
+
+          <button type="submit" class="contact-submit">Отправить сообщение</button>
+        </form>
+
+        <!-- Блок контактов -->
+        <div class="contact-info-box">
+          <h3>Контакты:</h3>
+          <ul class="contact-info-list">
+            <li>
+              <span class="contact-icon">📧</span>
+              <a href="mailto:vladislav.khvorostyanko@edu.mirea.ru" class="contact-link">vladislav.khvorostyanko@edu.mirea.ru</a>
+            </li>
+            <li>
+              <span class="contact-icon">💼</span>
+              <a href="https://github.com/SoBeastpro" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub: SoBeastpro</a>
+            </li>
+            <li>
+              <span class="contact-icon">📍</span>
+              <span class="contact-text">Москва, Россия</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="navigation-link" href="contacts.html">© 2025 Контакты</a>
+    </footer>
+
+    <!-- JavaScript для обработки формы -->
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // В реальном проекте здесь была бы отправка на сервер
+        alert('Спасибо за сообщение! В реальном проекте оно было бы отправлено на сервер.');
+        this.reset();
+      });
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Семестровая работа</title>
+    <link rel="stylesheet" href="style/styles.css" />
+  </head>
+  <body>
+    <div class="page-container">
+      <header class="header">
+        <!-- <img class = "logo" src = "" Было: <div class="header"> -->
+        <h1>Семестровая работа</h1>
+        <!-- Добавили заголовок для семантики -->
+      </header>
+
+      <nav class="navigation">
+        <!-- Было: <div class="nav"> -->
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <a class="navigation-link" href="index.html">Главная</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="pages/projects.html">Проекты</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="pages/diary.html">Дневник</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="pages/contacts.html">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="content">
+        <article class="profile-header">
+          <!-- Было: <div class="profile-header"> -->
+          <h1 class="profile-title">Информация об авторе</h1>
+          <div class="profile-container">
+            <div class="profile-placeholder">
+              <img
+                class="profile-photo"
+                src="images/photo.jpg"
+                alt="Фото автора"
+              />
+            </div>
+            <div class="profile-bar__right">
+              <h2 class="profile-name">Хворостянко Владислав Евгеньевич</h2>
+              <section class="about-me">
+                <!-- Было: <div class="about-me"> -->
+                <h2>Обо мне</h2>
+                <!-- Добавили заголовок для семантики -->
+                <p>
+                  Привет! Я студент Факультета ИПТИП, группа ЭФБО-03-24<br />
+                  Увлекаюсь веб-разработкой
+                </p>
+              </section>
+              <a href="resume.pdf" class="download-link">[Скачать резюме]</a>
+            </div>
+          </div>
+        </article>
+
+        <section class="skills-section">
+          <h2 class="section-title">Мои навыки</h2>
+          <div class="skill-item">
+            <span class="skill-name">HTML/CSS</span>
+            <span class="skill-percentage">25%</span>
+            <div class="progress-bar">
+              <div class="progress-fill html-css" style="width: 25%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-percentage">10%</span>
+            <div class="progress-bar">
+              <div class="progress-fill javascript" style="width: 10%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">C#</span>
+            <span class="skill-percentage">20%</span>
+            <div class="progress-bar">
+              <div class="progress-fill bootstrap" style="width: 20%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Python</span>
+            <span class="skill-percentage">30%</span>
+            <div class="progress-bar">
+              <div class="progress-fill python" style="width: 30%"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="experience-section">
+          <!-- Было: <div class="experience-section"> -->
+          <h2 class="section-title">Мой опыт работы</h2>
+          <div class="experience-grid">
+            <!-- Обертка для Grid -->
+            <article class="experience-card">
+              <!-- Было: <div class="experience-card"> -->
+              <h3 class="experience-title">
+                Фото-пример приложения из курсовой работы:
+              </h3>
+              <img
+                src="images/card-640.jpg"
+                srcset="
+                  images/card-640.jpg   640w,
+                  images/card-960.jpg   960w,
+                  images/card-1280.jpg 1280w
+                "
+                sizes="(max-width: 700px) 92vw, (max-width: 1200px) 640px, 960px"
+                alt="Проект: макет мобильного приложения"
+                loading="lazy"
+              />
+            </article>
+            <article class="experience-card">
+              <h3 class="experience-title">
+                Видео-демонстрация курсовой работы:
+              </h3>
+              <video
+                class="media"
+                controls
+                preload="metadata"
+                playsinline
+                width="960"
+                height="540"
+                poster="video/poster.jpg"
+              >
+                <source src="video/teaser-1080.mp4" type="video/mp4" />
+                <!-- основной формат -->
+                <source src="video/teaser-720.webm" type="video/webm" />
+                <!-- альтернатива -->
+                <track
+                  kind="captions"
+                  srclang="ru"
+                  src="video/captions-ru.vtt"
+                  label="Русские субтитры"
+                  default
+                />
+                Ваш браузер не поддерживает видео.
+              </video>
+            </article>
+            <article class="experience-card">
+              <h3 class="experience-title">Разработка сайта</h3>
+              <p class="experience-desc">
+                Сайт, на котором вы сейчас находитесь - мой первый опыт работы с
+                html и css
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <!-- Было: <div class="footer"> -->
+        <a class="navigation-link" href="pages/contacts.html">© 2025 Контакты</a>
+        <!-- Добавили параграф для семантики -->
+      </footer>
+    </div>
+  </body>
+</html>

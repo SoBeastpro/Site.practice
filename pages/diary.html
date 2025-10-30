@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дневник — Семестровая работа</title>
+  <link rel="stylesheet" href="../style/styles.css" />
+</head>
+<body>
+  <div class="page-container">
+    <header class="header">
+      <h1>Семестровая работа</h1>
+    </header>
+
+    <nav class="navigation">
+      <ul class="navigation-list">
+        <li class="navigation-item">
+          <a class="navigation-link" href="../index.html">Главная</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="projects.html">Проекты</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="diary.html">Дневник</a>
+        </li>
+        <li class="navigation-item">
+          <a class="navigation-link" href="contacts.html">Контакты</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <section class="diary-section">
+        <h2 class="section-title">Мой учебный прогресс</h2>
+
+        <!-- Список задач -->
+        <div class="progress-list" id="progressList">
+          <!-- Записи будут генерироваться из данных -->
+        </div>
+
+        <!-- Текущие курсы -->
+        <h2 class="section-title" style="margin-top: 40px;">Текущие курсы</h2>
+
+        <div class="courses-list">
+          <div class="course-item">
+            <span class="course-name">Веб-разработка</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 25%"></div>
+            </div>
+            <span class="course-percent">25%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">JavaScript</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 10%"></div>
+            </div>
+            <span class="course-percent">10%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">C#</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 20%"></div>
+            </div>
+            <span class="course-percent">20%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">Python</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 30%"></div>
+            </div>
+            <span class="course-percent">30%</span>
+          </div>
+        </div>
+
+        <!-- Кнопка и форма -->
+        <div class="add-entry">
+          <button class="add-button" id="toggleFormBtn">Добавить запись</button>
+
+          <form id="entryForm" class="entry-form" style="display: none;">
+            <div class="form-group">
+              <label for="entryDate">Дата:</label>
+              <input type="date" id="entryDate" required>
+            </div>
+            <div class="form-group">
+              <label for="entryTask">Задача:</label>
+              <input type="text" id="entryTask" placeholder="Например: Верстка главной страницы" required>
+            </div>
+            <div class="form-group">
+              <label>Статус:</label>
+              <label><input type="radio" name="entryStatus" value="done" checked> Выполнено</label>
+              <label><input type="radio" name="entryStatus" value="in-progress"> В процессе</label>
+            </div>
+            <button type="submit" class="form-submit">Добавить</button>
+            <button type="button" class="form-cancel" id="cancelBtn">Отмена</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="navigation-link" href="contacts.html">© 2025 Контакты</a>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const toggleBtn = document.getElementById('toggleFormBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const form = document.getElementById('entryForm');
+        const list = document.getElementById('progressList');
+
+        const STORAGE_KEY = 'diaryEntries';
+
+        const initialEntries = [
+          { id: 1, date: '2025-12-15', task: 'Верстка макета сайта', status: 'done' },
+          { id: 2, date: '2025-12-10', task: 'JavaScript основы', status: 'done' },
+          { id: 3, date: '2025-12-05', task: 'Работа с формами', status: 'in-progress' },
+          { id: 4, date: '2025-12-01', task: 'Адаптивный дизайн', status: 'in-progress' }
+        ];
+
+        let entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialEntries;
+
+        function getNextId() {
+          return entries.length ? Math.max(...entries.map(e => e.id)) + 1 : 1;
+        }
+
+        function formatDate(dateStr) {
+          const date = new Date(dateStr);
+          return date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
+            .replace('.', '');
+        }
+
+        // Сортировка: старые записи — сверху
+        function sortEntries() {
+          entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function renderEntries() {
+          sortEntries();
+          list.innerHTML = '';
+          entries.forEach(entry => {
+            const item = document.createElement('div');
+            item.className = `progress-item ${entry.status}`;
+            item.dataset.id = entry.id;
+            item.innerHTML = `
+              <span class="progress-date">${formatDate(entry.date)}</span>
+              <span class="progress-task">${entry.task}</span>
+              <span class="progress-actions">
+                <span class="progress-status">${entry.status === 'done' ? '✓' : '⏳'}</span>
+                <span class="delete-btn" title="Удалить запись">🗑️</span>
+              </span>
+            `;
+            list.appendChild(item);
+          });
+
+          // Обработчик статуса
+          document.querySelectorAll('.progress-status').forEach(span => {
+            span.addEventListener('click', function () {
+              const item = this.closest('.progress-item');
+              const id = parseInt(item.dataset.id);
+              const entry = entries.find(e => e.id === id);
+              if (entry) {
+                entry.status = entry.status === 'done' ? 'in-progress' : 'done';
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                renderEntries();
+              }
+            });
+          });
+
+          // Обработчик удаления
+          document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const item = this.closest('.progress-item');
+              const id = parseInt(item.dataset.id);
+              entries = entries.filter(e => e.id !== id);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+              renderEntries();
+            });
+          });
+        }
+
+        // Переключение формы
+        toggleBtn.addEventListener('click', () => {
+          form.style.display = 'block';
+        });
+
+        cancelBtn.addEventListener('click', () => {
+          form.style.display = 'none';
+        });
+
+        // Закрытие формы по Esc
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && form.style.display === 'block') {
+            form.style.display = 'none';
+          }
+        });
+
+        // Отправка формы
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const date = document.getElementById('entryDate').value;
+          const task = document.getElementById('entryTask').value;
+
+          if (!date || !task) return;
+
+          const status = document.querySelector('input[name="entryStatus"]:checked').value;
+
+          entries.unshift({
+            id: getNextId(),
+            date,
+            task,
+            status
+          });
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          renderEntries();
+          form.reset();
+          form.style.display = 'none'; // Автоматически закрываем после добавления
+        });
+
+        renderEntries();
+      });
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,951 @@
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
+/* ИЗМЕНЕНИЕ: Добавили CSS Grid для основного макета страницы */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    /* Новое: Сеточный макет для семантических областей */
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 
+        "header"
+        "navigation"
+        "main"
+        "footer";
+}
+
+/* ===== ШАПКА ===== */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    /* Новое: Привязка к области сетки */
+    grid-area: header;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.navigation {
+    background: #2c3e50;
+    padding: 20px 0;
+    /* Новое: Привязка к области сетки */
+    grid-area: navigation;
+}
+
+.navigation-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.navigation-item {
+    margin: 0;
+}
+
+.navigation-link {
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.navigation-link:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+/* ИЗМЕНЕНИЕ: Заменили .content на main для семантики */
+main.content {
+    width: 100%;
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    /* Новое: Привязка к области сетки */
+    grid-area: main;
+}
+
+/* ===== ГЛАВНАЯ СТРАНИЦА ===== */
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-title {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+/* profile-photo */
+.profile-placeholder {
+    width: 220px;
+    height: 280px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin: 20px auto;
+    border: 4px solid #667eea;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.profile-name {
+    font-size: 24px;
+    color: #2c3e50;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.profile-group {
+    font-size: 18px;
+    color: #7f8c8d;
+    margin: 5px 0;
+}
+
+.about-me {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 10px;
+    border-radius: 15px;
+    margin: 25px 0;
+    border-left: 5px solid #667eea;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ===== НАВЫКИ ===== */
+/* ИЗМЕНЕНИЕ: Добавили CSS Grid для навыков */
+/* ===== ПРОГРЕСС-БАРЫ НАВЫКОВ ===== */
+.skills-section {
+  margin: 40px 0;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.skill-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.skill-percentage {
+  font-size: 14px;
+  color: #7f8c8d;
+  width: 40px;
+  text-align: right;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+.progress-fill.html-css {
+  background: linear-gradient(90deg, #007BFF, #4facfe);
+}
+
+.progress-fill.javascript {
+  background: linear-gradient(90deg, #28a745, #4ade80);
+}
+
+.progress-fill.bootstrap {
+  background: linear-gradient(90deg, #17a2b8, #00f2fe);
+}
+
+.progress-fill.python{
+  background: linear-gradient(90deg, #027120, #2fc409d7);
+}
+
+/* ===== ОПЫТ РАБОТЫ ===== */
+.experience-section {
+    margin-top: 50px;
+}
+
+.section-title {
+    font-size: 28px;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ИЗМЕНЕНИЕ: Добавили CSS Grid для карточек опыта */
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.experience-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-left: 4px solid #667eea;
+    transition: transform 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateX(5px);
+}
+
+.experience-title {
+    font-size: 20px;
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.experience-desc {
+    color: #7f8c8d;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ===== РАЗДЕЛ ПРОЕКТОВ ===== */
+.projects-section {
+  margin: 40px 0;
+}
+
+/* Фильтры */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f8f9fa;
+  border: 2px solid #667eea;
+  color: #2c3e50;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+}
+
+/* Сетка проектов */
+/* ===== РАЗДЕЛ ПРОЕКТОВ ===== */
+.projects-section {
+  margin: 40px 0;
+}
+
+/* Фильтры */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f8f9fa;
+  border: 2px solid #667eea;
+  color: #2c3e50;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.filter-btn.active::after {
+  width: 100%;
+}
+
+/* Сетка проектов */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 4px solid #667eea;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  text-align: center;
+  display: block; /* Для фильтрации */
+  opacity: 1;
+  position: relative;
+}
+
+.project-card:not(.hidden) {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.project-card.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-media {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+  background: #e9ecef;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* ===== АДАПТИВНОЕ ВИДЕО В КАРТОЧКАХ ===== */
+.project-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio (9 / 16 = 0.5625) */
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e9ecef;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.project-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #f8f9fa;
+  transition: transform 0.3s ease;
+}
+
+.project-media:hover {
+  transform: scale(1.02);
+}
+
+
+.project-title {
+  font-size: 20px;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.project-tech {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Адаптивность для медиа */
+@media (max-width: 768px) {
+  .project-media {
+    height: 160px;
+  }
+
+  .filter-buttons {
+    gap: 10px;
+  }
+}
+
+/* ===== ТОВАРЫ ===== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #f8f9fa;
+}
+
+.product-name {
+    font-size: 18px;
+    color: #2c3e50;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 20px;
+    color: #e74c3c;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+/* ===== КОНТАКТЫ ===== */
+.contacts-container {
+    text-align: center;
+}
+
+.contact-info {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.contact-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    /* Новое: Привязка к области сетки */
+    grid-area: footer;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+/* Новое: Медиа-запросы для мобильных устройств */
+@media (max-width: 768px) {
+    .navigation-list {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    main.content {
+        padding: 20px;
+    }
+}
+
+/* ДОПОЛНЕНИЯ */
+.profile-container{
+    display: flex;
+    padding: 20px;
+    align-items: flex-start;
+}
+.profile-bar__right{
+    flex-grow: 1;
+    margin-left: 30px;
+}
+.profile-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Обрезаем изображение, чтобы оно заполнило контейнер без искажений */
+    display: block; /* Убираем нижний отступ, который может появиться у inline-элементов */
+}
+
+.download-link {
+  color: #1e8a06;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: normal;
+}
+.download-link:hover {
+  color: #81C784; /* чуть светлее при наведении */
+}
+
+/* ===== РАЗДЕЛ ДНЕВНИКА ===== */
+.diary-section {
+  margin: 40px 0;
+}
+
+/* Список прогресса */
+.progress-list {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 4px solid #667eea;
+  margin-bottom: 30px;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.progress-item:last-child {
+  border-bottom: none;
+}
+
+.progress-date {
+  font-weight: 600;
+  min-width: 60px;
+  text-align: center;
+}
+
+.progress-task {
+  flex-grow: 1;
+  margin: 0 15px;
+}
+
+.progress-status {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.progress-item.done .progress-status {
+  color: #2ecc71;
+}
+
+.progress-item.in-progress .progress-status {
+  color: #f39c12;
+}
+
+/* Текущие курсы */
+.courses-list {
+  margin-top: 20px;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.course-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.course-progress {
+  flex-grow: 1;
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.course-progress .progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+.course-progress .progress-fill {
+  background: linear-gradient(90deg, #007BFF, #4facfe);
+}
+
+.course-percent {
+  font-size: 14px;
+  color: #7f8c8d;
+  width: 40px;
+  text-align: right;
+}
+
+/* Кнопка "Добавить запись" */
+.add-entry {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.add-button {
+  background: #f8f9fa;
+  border: 2px solid #667eea;
+  color: #2c3e50;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.add-button:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* ===== ФОРМА ДОБАВЛЕНИЯ ЗАПИСИ ===== */
+.entry-form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 4px solid #667eea;
+  margin-top: 20px;
+  display: none;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.form-group input[type="date"],
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.form-group label input[type="radio"] {
+  margin-right: 5px;
+}
+
+.form-group label {
+  display: inline-block;
+  margin-right: 15px;
+  font-weight: normal;
+  color: #34495e;
+}
+
+.form-submit,
+.form-cancel {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.form-submit {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.form-cancel {
+  background: #f8f9fa;
+  color: #2c3e50;
+  border: 2px solid #667eea;
+}
+
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.form-cancel:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* Статусы */
+.progress-status {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.progress-status:hover {
+  transform: scale(1.2);
+}
+
+/* ===== ДЕЙСТВИЯ НАД ЗАПИСЬЮ ===== */
+.progress-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-status,
+.delete-btn {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.progress-status:hover,
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+.delete-btn {
+  font-size: 16px;
+  color: #e74c3c;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.progress-item:hover .delete-btn {
+  opacity: 1;
+}
+
+/* ===== СТРАНИЦА КОНТАКТОВ ===== */
+.contacts-section {
+  margin: 40px 0;
+}
+
+/* Форма */
+.contact-form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 4px solid #667eea;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.contact-submit {
+  background: transparent;
+  color: #2c3e50;
+  border: 2px solid #667eea;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+  text-decoration: none;
+}
+
+.contact-submit:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Блок контактов */
+.contact-info-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-left: 4px solid #667eea;
+}
+
+.contact-info-box h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.contact-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-info-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.contact-info-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-icon {
+  font-size: 20px;
+  color: #667eea;
+}
+
+.contact-link {
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #667eea;
+  text-decoration: underline;
+}
+
+.contact-text {
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .contact-form {
+    padding: 20px;
+  }
+
+  .contact-submit {
+    width: 100%;
+    padding: 12px;
+  }
+}
