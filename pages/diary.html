@@ -1,261 +1,322 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
   <title>Дневник — Семестровая работа</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Кастомные стили -->
   <link rel="stylesheet" href="../style/styles.css" />
 </head>
-<body class="d-flex flex-column min-vh-100">
-  <!-- Header -->
-  <header class="bg-header text-white text-center py-4">
-    <h1 class="display-5 fw-light mb-0">Семестровая работа</h1>
-  </header>
+<body>
+  <div class="page-container">
+    <header class="header" role="banner">
+      <div class="container">
+        <div class="header__content">
+          <h1 class="header__title">Семестровая работа</h1>
+          <p class="header__subtitle">Студент-разработчик</p>
+        </div>
+      </div>
+    </header>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-navbar">
-    <div class="container">
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNavbar"
-        aria-controls="mainNavbar"
-        aria-expanded="false"
-        aria-label="Переключить навигацию"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
-        <ul class="navbar-nav gap-2 gap-lg-3">
-          <li class="nav-item"><a class="nav-link nav-hover" href="../index.html">Главная</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover" href="projects.html">Проекты</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover active" href="diary.html">Дневник</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover" href="contacts.html">Контакты</a></li>
+    <nav class="navigation" role="navigation" aria-label="Основная навигация">
+      <div class="container">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <a class="navigation-link" href="../index.html">Главная</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="projects.html">Проекты</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="diary.html" aria-current="page">Дневник</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="contacts.html">Контакты</a>
+          </li>
         </ul>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <!-- Main Content -->
-  <main class="container flex-grow-1 my-4">
-    <section class="diary-section">
-      <h2 class="text-center mb-4 text-primary">Мой учебный прогресс</h2>
+    <main class="content" role="main">
+      <div class="container">
+      <section class="diary-section">
+        <h2 class="section-title">Мой учебный прогресс</h2>
 
-      <!-- Список задач -->
-      <div class="card shadow-sm mb-4">
-        <ul class="list-group list-group-flush" id="progressList">
+        <!-- Список задач -->
+        <div class="progress-list" id="progressList">
           <!-- Записи будут генерироваться из данных -->
-        </ul>
-      </div>
-
-      <!-- Текущие курсы -->
-      <h2 class="text-center mb-3 text-primary mt-5">Текущие курсы</h2>
-      <div class="card shadow-sm p-4 mb-4">
-        <div class="course-item mb-3">
-          <div class="d-flex align-items-center mb-1">
-            <span class="fw-semibold me-2">Веб-разработка</span>
-            <span class="ms-auto text-muted">25%</span>
-          </div>
-          <div class="progress" style="height: 8px;">
-            <div class="progress-bar bg-info" role="progressbar" style="width: 25%"></div>
-          </div>
         </div>
 
-        <div class="course-item mb-3">
-          <div class="d-flex align-items-center mb-1">
-            <span class="fw-semibold me-2">JavaScript</span>
-            <span class="ms-auto text-muted">10%</span>
-          </div>
-          <div class="progress" style="height: 8px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width: 10%"></div>
-          </div>
-        </div>
+        <!-- Текущие курсы -->
+        <h2 class="section-title" style="margin-top: 40px;">Текущие курсы</h2>
 
-        <div class="course-item mb-3">
-          <div class="d-flex align-items-center mb-1">
-            <span class="fw-semibold me-2">C#</span>
-            <span class="ms-auto text-muted">20%</span>
-          </div>
-          <div class="progress" style="height: 8px;">
-            <div class="progress-bar bg-teal" role="progressbar" style="width: 20%"></div>
-          </div>
-        </div>
-
-        <div class="course-item mb-3">
-          <div class="d-flex align-items-center mb-1">
-            <span class="fw-semibold me-2">Python</span>
-            <span class="ms-auto text-muted">30%</span>
-          </div>
-          <div class="progress" style="height: 8px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width: 30%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Кнопка и форма -->
-      <div class="text-center">
-        <button class="btn btn-outline-primary" id="toggleFormBtn">Добавить запись</button>
-      </div>
-
-      <form id="entryForm" class="card p-4 shadow-sm mt-3" style="display: none;">
-        <div class="row mb-3">
-          <div class="col-md-6">
-            <label for="entryDate" class="form-label">Дата:</label>
-            <input type="date" class="form-control" id="entryDate" required>
-          </div>
-          <div class="col-md-6">
-            <label for="entryTask" class="form-label">Задача:</label>
-            <input type="text" class="form-control" id="entryTask" placeholder="Например: Верстка главной страницы" required>
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label d-block">Статус:</label>
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="entryStatus" id="statusDone" value="done" checked>
-            <label class="form-check-label" for="statusDone">Выполнено</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="entryStatus" id="statusProgress" value="in-progress">
-            <label class="form-check-label" for="statusProgress">В процессе</label>
-          </div>
-        </div>
-
-        <div class="d-flex justify-content-center gap-2">
-          <button type="submit" class="btn btn-primary">Добавить</button>
-          <button type="button" class="btn btn-outline-secondary" id="cancelBtn">Отмена</button>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-header text-white text-center py-3 mt-auto">
-    <p class="mb-0"><a href="contacts.html" class="text-white text-decoration-none">© 2025 Контакты</a></p>
-  </footer>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- JavaScript логика (без изменений!) -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const toggleBtn = document.getElementById('toggleFormBtn');
-      const cancelBtn = document.getElementById('cancelBtn');
-      const form = document.getElementById('entryForm');
-      const list = document.getElementById('progressList');
-
-      const STORAGE_KEY = 'diaryEntries';
-
-      const initialEntries = [
-        { id: 1, date: '2025-12-15', task: 'Верстка макета сайта', status: 'done' },
-        { id: 2, date: '2025-12-10', task: 'JavaScript основы', status: 'done' },
-        { id: 3, date: '2025-12-05', task: 'Работа с формами', status: 'in-progress' },
-        { id: 4, date: '2025-12-01', task: 'Адаптивный дизайн', status: 'in-progress' }
-      ];
-
-      let entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialEntries;
-
-      function getNextId() {
-        return entries.length ? Math.max(...entries.map(e => e.id)) + 1 : 1;
-      }
-
-      function formatDate(dateStr) {
-        const date = new Date(dateStr);
-        return date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
-          .replace('.', '');
-      }
-
-      function sortEntries() {
-        entries.sort((a, b) => new Date(a.date) - new Date(b.date));
-      }
-
-      function renderEntries() {
-        sortEntries();
-        list.innerHTML = '';
-        entries.forEach(entry => {
-          const item = document.createElement('li');
-          item.className = `list-group-item d-flex justify-content-between align-items-center ${entry.status === 'done' ? 'text-success' : 'text-warning'}`;
-          item.dataset.id = entry.id;
-          item.innerHTML = `
-            <div>
-              <small class="text-muted">${formatDate(entry.date)}</small><br>
-              <strong>${entry.task}</strong>
+        <div class="courses-list">
+          <div class="course-item">
+            <span class="course-name">Веб-разработка</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 25%"></div>
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="progress-status fs-5" style="cursor: pointer;" title="Изменить статус">
-                ${entry.status === 'done' ? '✓' : '⏳'}
+            <span class="course-percent">25%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">JavaScript</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 10%"></div>
+            </div>
+            <span class="course-percent">10%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">C#</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 20%"></div>
+            </div>
+            <span class="course-percent">20%</span>
+          </div>
+
+          <div class="course-item">
+            <span class="course-name">Python</span>
+            <div class="course-progress">
+              <div class="progress-fill" style="width: 30%"></div>
+            </div>
+            <span class="course-percent">30%</span>
+          </div>
+        </div>
+
+        <!-- Кнопка и форма -->
+        <div class="add-entry">
+          <button class="add-button" id="toggleFormBtn" aria-expanded="false" aria-controls="entryForm">
+            Добавить запись
+          </button>
+
+          <form id="entryForm" class="entry-form" style="display: none;" aria-labelledby="form-title">
+            <h3 id="form-title" class="visually-hidden">Форма добавления записи</h3>
+            <fieldset>
+              <legend class="visually-hidden">Информация о записи</legend>
+              <div class="form-group">
+                <label for="entryDate">
+                  Дата <span class="required-indicator" aria-label="обязательное поле">*</span>:
+                </label>
+                <input 
+                  type="date" 
+                  id="entryDate" 
+                  required
+                  aria-required="true"
+                  aria-describedby="date-help"
+                >
+                <div id="date-help" class="form-help-text">Выберите дату выполнения задачи</div>
+              </div>
+              <div class="form-group">
+                <label for="entryTask">
+                  Задача <span class="required-indicator" aria-label="обязательное поле">*</span>:
+                </label>
+                <input 
+                  type="text" 
+                  id="entryTask" 
+                  placeholder="Например: Верстка главной страницы" 
+                  required
+                  aria-required="true"
+                  aria-describedby="task-help"
+                  minlength="3"
+                >
+                <div id="task-help" class="form-help-text">Опишите задачу (минимум 3 символа)</div>
+              </div>
+              <div class="form-group">
+                <fieldset>
+                  <legend>Статус задачи:</legend>
+                  <label>
+                    <input 
+                      type="radio" 
+                      name="entryStatus" 
+                      value="done" 
+                      checked
+                      aria-describedby="status-help"
+                    > 
+                    Выполнено
+                  </label>
+                  <label>
+                    <input 
+                      type="radio" 
+                      name="entryStatus" 
+                      value="in-progress"
+                      aria-describedby="status-help"
+                    > 
+                    В процессе
+                  </label>
+                  <div id="status-help" class="form-help-text">Выберите текущий статус задачи</div>
+                </fieldset>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="form-submit" aria-label="Добавить запись в дневник">
+                  Добавить
+                </button>
+                <button type="button" class="form-cancel" id="cancelBtn" aria-label="Отменить добавление записи">
+                  Отмена
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <p class="footer__copyright">&copy; 2025 Портфолио</p>
+        <div class="footer__links">
+          <a class="navigation-link" href="pages/contacts.html">Контакты</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const toggleBtn = document.getElementById('toggleFormBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const form = document.getElementById('entryForm');
+        const list = document.getElementById('progressList');
+
+        const STORAGE_KEY = 'diaryEntries';
+
+        const initialEntries = [
+          { id: 1, date: '2025-12-15', task: 'Верстка макета сайта', status: 'done' },
+          { id: 2, date: '2025-12-10', task: 'JavaScript основы', status: 'done' },
+          { id: 3, date: '2025-12-05', task: 'Работа с формами', status: 'in-progress' },
+          { id: 4, date: '2025-12-01', task: 'Адаптивный дизайн', status: 'in-progress' }
+        ];
+
+        let entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialEntries;
+
+        function getNextId() {
+          return entries.length ? Math.max(...entries.map(e => e.id)) + 1 : 1;
+        }
+
+        function formatDate(dateStr) {
+          const date = new Date(dateStr);
+          return date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' })
+            .replace('.', '');
+        }
+
+        // Сортировка: старые записи — сверху
+        function sortEntries() {
+          entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function renderEntries() {
+          sortEntries();
+          list.innerHTML = '';
+          entries.forEach(entry => {
+            const item = document.createElement('article');
+            item.className = `progress-item ${entry.status}`;
+            item.dataset.id = entry.id;
+            item.setAttribute('role', 'article');
+            const statusText = entry.status === 'done' ? 'Выполнено' : 'В процессе';
+            item.innerHTML = `
+              <span class="progress-date">${formatDate(entry.date)}</span>
+              <span class="progress-task">${entry.task}</span>
+              <span class="progress-actions">
+                <button 
+                  class="progress-status" 
+                  type="button"
+                  aria-label="Изменить статус задачи: ${statusText}"
+                  aria-pressed="${entry.status === 'done'}"
+                >
+                  ${entry.status === 'done' ? '✓' : '⏳'}
+                </button>
+                <button 
+                  class="delete-btn" 
+                  type="button"
+                  aria-label="Удалить запись: ${entry.task}"
+                  title="Удалить запись"
+                >
+                  🗑️
+                </button>
               </span>
-              <span class="delete-btn" style="cursor: pointer;" title="Удалить запись">🗑️</span>
-            </div>
-          `;
-          list.appendChild(item);
-        });
+            `;
+            list.appendChild(item);
+          });
 
-        // Обработчики
-        document.querySelectorAll('.progress-status').forEach(span => {
-          span.addEventListener('click', function () {
-            const item = this.closest('li');
-            const id = parseInt(item.dataset.id);
-            const entry = entries.find(e => e.id === id);
-            if (entry) {
-              entry.status = entry.status === 'done' ? 'in-progress' : 'done';
+          // Обработчик статуса
+          document.querySelectorAll('.progress-status').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const item = this.closest('.progress-item');
+              const id = parseInt(item.dataset.id);
+              const entry = entries.find(e => e.id === id);
+              if (entry) {
+                entry.status = entry.status === 'done' ? 'in-progress' : 'done';
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                renderEntries();
+              }
+            });
+          });
+
+          // Обработчик удаления
+          document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const item = this.closest('.progress-item');
+              const id = parseInt(item.dataset.id);
+              entries = entries.filter(e => e.id !== id);
               localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
               renderEntries();
-            }
+            });
           });
-        });
-
-        document.querySelectorAll('.delete-btn').forEach(btn => {
-          btn.addEventListener('click', function () {
-            const item = this.closest('li');
-            const id = parseInt(item.dataset.id);
-            entries = entries.filter(e => e.id !== id);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-            renderEntries();
-          });
-        });
-      }
-
-      toggleBtn.addEventListener('click', () => {
-        form.style.display = 'block';
-        toggleBtn.style.display = 'none';
-      });
-
-      cancelBtn.addEventListener('click', () => {
-        form.style.display = 'none';
-        toggleBtn.style.display = 'inline-block';
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && form.style.display === 'block') {
-          form.style.display = 'none';
-          toggleBtn.style.display = 'inline-block';
         }
-      });
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const date = document.getElementById('entryDate').value;
-        const task = document.getElementById('entryTask').value;
-        if (!date || !task) return;
-        const status = document.querySelector('input[name="entryStatus"]:checked').value;
-        entries.unshift({ id: getNextId(), date, task, status });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        // Переключение формы
+        toggleBtn.addEventListener('click', () => {
+          const isExpanded = form.style.display === 'block';
+          form.style.display = isExpanded ? 'none' : 'block';
+          toggleBtn.setAttribute('aria-expanded', !isExpanded);
+          if (!isExpanded) {
+            document.getElementById('entryDate').focus();
+          }
+        });
+
+        cancelBtn.addEventListener('click', () => {
+          form.style.display = 'none';
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.focus();
+        });
+
+        // Закрытие формы по Esc
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && form.style.display === 'block') {
+            form.style.display = 'none';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.focus();
+          }
+        });
+
+        // Отправка формы
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const date = document.getElementById('entryDate').value;
+          const task = document.getElementById('entryTask').value;
+
+          if (!date || !task) return;
+
+          const status = document.querySelector('input[name="entryStatus"]:checked').value;
+
+          entries.unshift({
+            id: getNextId(),
+            date,
+            task,
+            status
+          });
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          renderEntries();
+          form.reset();
+          form.style.display = 'none'; // Автоматически закрываем после добавления
+        });
+
         renderEntries();
-        form.reset();
-        form.style.display = 'none';
-        toggleBtn.style.display = 'inline-block';
       });
-
-      renderEntries();
-    });
-  </script>
-
+    </script>
+  </div>
 </body>
 </html>

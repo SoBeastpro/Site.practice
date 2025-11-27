@@ -1,142 +1,279 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
   <title>Контакты — Семестровая работа</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Кастомные стили -->
   <link rel="stylesheet" href="../style/styles.css" />
 </head>
-<body class="d-flex flex-column min-vh-100">
-  <!-- Header -->
-  <header class="bg-header text-white text-center py-4">
-    <h1 class="display-5 fw-light mb-0">Семестровая работа</h1>
-  </header>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-navbar">
-    <div class="container">
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNavbar"
-        aria-controls="mainNavbar"
-        aria-expanded="false"
-        aria-label="Переключить навигацию"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
-        <ul class="navbar-nav gap-2 gap-lg-3">
-          <li class="nav-item"><a class="nav-link nav-hover" href="../index.html">Главная</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover" href="projects.html">Проекты</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover" href="diary.html">Дневник</a></li>
-          <li class="nav-item"><a class="nav-link nav-hover active" href="contacts.html">Контакты</a></li>
-        </ul>
+<body>
+  <div class="page-container">
+    <header class="header" role="banner">
+      <div class="container">
+        <div class="header__content">
+          <h1 class="header__title">Семестровая работа</h1>
+          <p class="header__subtitle">Студент-разработчик</p>
+        </div>
       </div>
-    </div>
-  </nav>
+    </header>
 
-  <!-- Main Content -->
-  <main class="container flex-grow-1 my-4">
-    <section class="contacts-section">
-      <h2 class="text-center mb-4 text-primary">Свяжитесь со мной</h2>
-
-      <!-- Форма обратной связи -->
-      <form class="card p-4 shadow-sm mb-4" id="contactForm">
-        <div class="mb-3">
-          <label for="name" class="form-label">Имя:</label>
-          <input
-            type="text"
-            class="form-control"
-            id="name"
-            name="name"
-            required
-            minlength="2"
-            placeholder="Ваше имя"
-          >
-        </div>
-
-        <div class="mb-3">
-          <label for="email" class="form-label">Email:</label>
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            name="email"
-            required
-            placeholder="email@example.com"
-          >
-        </div>
-
-        <div class="mb-3">
-          <label for="message" class="form-label">Сообщение:</label>
-          <textarea
-            class="form-control"
-            id="message"
-            name="message"
-            rows="4"
-            required
-            minlength="10"
-            placeholder="Напишите ваше сообщение..."
-          ></textarea>
-        </div>
-
-        <div class="text-center">
-          <button type="submit" class="btn btn-outline-primary px-4 py-2">Отправить сообщение</button>
-        </div>
-      </form>
-
-      <!-- Блок контактов -->
-      <div class="card p-4 shadow-sm">
-        <h3 class="h5 mb-3">Контакты:</h3>
-        <ul class="list-unstyled">
-          <li class="d-flex align-items-start gap-2 mb-2">
-            <span class="contact-icon fs-5">📧</span>
-            <a href="mailto:vladislav.khvorostyanko@edu.mirea.ru" class="text-decoration-none link-primary">
-              vladislav.khvorostyanko@edu.mirea.ru
-            </a>
+    <nav class="navigation" role="navigation" aria-label="Основная навигация">
+      <div class="container">
+        <ul class="navigation-list">
+          <li class="navigation-item">
+            <a class="navigation-link" href="../index.html">Главная</a>
           </li>
-          <li class="d-flex align-items-start gap-2 mb-2">
-            <span class="contact-icon fs-5">💼</span>
-            <a
-              href="https://github.com/SoBeastpro"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-decoration-none link-primary"
-            >
-              GitHub: SoBeastpro
-            </a>
+          <li class="navigation-item">
+            <a class="navigation-link" href="projects.html">Проекты</a>
           </li>
-          <li class="d-flex align-items-start gap-2">
-            <span class="contact-icon fs-5">📍</span>
-            <span class="text-muted">Москва, Россия</span>
+          <li class="navigation-item">
+            <a class="navigation-link" href="diary.html">Дневник</a>
+          </li>
+          <li class="navigation-item">
+            <a class="navigation-link" href="contacts.html" aria-current="page">Контакты</a>
           </li>
         </ul>
       </div>
-    </section>
-  </main>
+    </nav>
 
-  <!-- Footer -->
-  <footer class="bg-header text-white text-center py-3 mt-auto">
-    <p class="mb-0"><a href="contacts.html" class="text-white text-decoration-none">© 2025 Контакты</a></p>
-  </footer>
+    <main class="content" role="main">
+      <div class="container">
+        <section class="contacts-section" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="section-title">Свяжитесь со мной</h2>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+          <!-- Контактная форма -->
+          <form class="contact-form" id="contactForm" aria-labelledby="contact-title" novalidate>
+            <fieldset>
+              <legend class="visually-hidden">Контактная информация</legend>
+              
+              <div class="form-group">
+                <label for="name">
+                  Имя <span class="required-indicator" aria-label="обязательное поле">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  required 
+                  minlength="2" 
+                  maxlength="100"
+                  aria-required="true"
+                  aria-describedby="name-help name-error"
+                  placeholder="Ваше имя"
+                  autocomplete="name"
+                >
+                <div id="name-help" class="form-help-text">
+                  Введите ваше имя (минимум 2 символа)
+                </div>
+                <div id="name-error" class="form-error" role="alert" aria-live="polite"></div>
+              </div>
 
-  <!-- Обработка формы -->
-  <script>
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert('Спасибо за сообщение! В реальном проекте оно было бы отправлено на сервер.');
-      this.reset();
-    });
-  </script>
+              <div class="form-group">
+                <label for="email">
+                  Email <span class="required-indicator" aria-label="обязательное поле">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  aria-required="true"
+                  aria-describedby="email-help email-error"
+                  placeholder="email@example.com"
+                  autocomplete="email"
+                >
+                <div id="email-help" class="form-help-text">
+                  Мы отправим ответ на этот адрес
+                </div>
+                <div id="email-error" class="form-error" role="alert" aria-live="polite"></div>
+              </div>
 
+              <div class="form-group">
+                <label for="message">
+                  Сообщение <span class="required-indicator" aria-label="обязательное поле">*</span>
+                </label>
+                <textarea 
+                  id="message" 
+                  name="message" 
+                  rows="4" 
+                  required 
+                  minlength="10"
+                  maxlength="1000"
+                  aria-required="true"
+                  aria-describedby="message-help message-error"
+                  placeholder="Напишите ваше сообщение..."
+                ></textarea>
+                <div id="message-help" class="form-help-text">
+                  Опишите вашу проблему или вопрос подробно (минимум 10 символов)
+                </div>
+                <div id="message-error" class="form-error" role="alert" aria-live="polite"></div>
+              </div>
+
+              <button type="submit" class="contact-submit" aria-label="Отправить форму обратной связи">
+                Отправить сообщение
+              </button>
+            </fieldset>
+          </form>
+
+          <!-- Блок контактов -->
+          <div class="contact-info-box" role="complementary" aria-labelledby="contact-info-title">
+            <h3 id="contact-info-title">Контакты:</h3>
+            <ul class="contact-info-list" role="list">
+              <li role="listitem">
+                <span class="contact-icon" aria-hidden="true">📧</span>
+                <a 
+                  href="mailto:vladislav.khvorostyanko@edu.mirea.ru" 
+                  class="contact-link"
+                  aria-label="Email: vladislav.khvorostyanko@edu.mirea.ru"
+                >
+                  vladislav.khvorostyanko@edu.mirea.ru
+                </a>
+              </li>
+              <li role="listitem">
+                <span class="contact-icon" aria-hidden="true">💼</span>
+                <a 
+                  href="https://github.com/SoBeastpro" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="contact-link"
+                  aria-label="GitHub профиль SoBeastpro, откроется в новой вкладке"
+                >
+                  GitHub: SoBeastpro
+                </a>
+              </li>
+              <li role="listitem">
+                <span class="contact-icon" aria-hidden="true">📍</span>
+                <span class="contact-text">Москва, Россия</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <p class="footer__copyright">&copy; 2025 Портфолио</p>
+        <div class="footer__links">
+          <a class="navigation-link" href="pages/contacts.html">Контакты</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript для обработки формы -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        
+        // Функция для показа ошибок
+        function showError(input, errorElement, message) {
+          input.setAttribute('aria-invalid', 'true');
+          errorElement.textContent = message;
+          errorElement.style.display = 'block';
+        }
+        
+        // Функция для скрытия ошибок
+        function hideError(input, errorElement) {
+          input.setAttribute('aria-invalid', 'false');
+          errorElement.textContent = '';
+          errorElement.style.display = 'none';
+        }
+        
+        // Валидация в реальном времени
+        nameInput.addEventListener('blur', function() {
+          const errorElement = document.getElementById('name-error');
+          if (this.value.length < 2) {
+            showError(this, errorElement, 'Имя должно содержать минимум 2 символа');
+          } else {
+            hideError(this, errorElement);
+          }
+        });
+        
+        emailInput.addEventListener('blur', function() {
+          const errorElement = document.getElementById('email-error');
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(this.value)) {
+            showError(this, errorElement, 'Введите корректный email адрес');
+          } else {
+            hideError(this, errorElement);
+          }
+        });
+        
+        messageInput.addEventListener('blur', function() {
+          const errorElement = document.getElementById('message-error');
+          if (this.value.length < 10) {
+            showError(this, errorElement, 'Сообщение должно содержать минимум 10 символов');
+          } else {
+            hideError(this, errorElement);
+          }
+        });
+        
+        // Обработка отправки формы
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          let isValid = true;
+          
+          // Валидация имени
+          if (nameInput.value.length < 2) {
+            showError(nameInput, document.getElementById('name-error'), 'Имя должно содержать минимум 2 символа');
+            isValid = false;
+          } else {
+            hideError(nameInput, document.getElementById('name-error'));
+          }
+          
+          // Валидация email
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(emailInput.value)) {
+            showError(emailInput, document.getElementById('email-error'), 'Введите корректный email адрес');
+            isValid = false;
+          } else {
+            hideError(emailInput, document.getElementById('email-error'));
+          }
+          
+          // Валидация сообщения
+          if (messageInput.value.length < 10) {
+            showError(messageInput, document.getElementById('message-error'), 'Сообщение должно содержать минимум 10 символов');
+            isValid = false;
+          } else {
+            hideError(messageInput, document.getElementById('message-error'));
+          }
+          
+          if (isValid) {
+            // В реальном проекте здесь была бы отправка на сервер
+            const successMessage = document.createElement('div');
+            successMessage.className = 'form-success';
+            successMessage.setAttribute('role', 'status');
+            successMessage.setAttribute('aria-live', 'polite');
+            successMessage.textContent = 'Спасибо за сообщение! В реальном проекте оно было бы отправлено на сервер.';
+            form.insertBefore(successMessage, form.firstChild);
+            
+            // Фокус на сообщении об успехе
+            successMessage.focus();
+            
+            // Очистка формы через 3 секунды
+            setTimeout(function() {
+              form.reset();
+              successMessage.remove();
+              nameInput.focus();
+            }, 3000);
+          } else {
+            // Фокус на первом поле с ошибкой
+            if (nameInput.getAttribute('aria-invalid') === 'true') {
+              nameInput.focus();
+            } else if (emailInput.getAttribute('aria-invalid') === 'true') {
+              emailInput.focus();
+            } else if (messageInput.getAttribute('aria-invalid') === 'true') {
+              messageInput.focus();
+            }
+          }
+        });
+      });
+    </script>
+  </div>
 </body>
 </html>
