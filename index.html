@@ -10,7 +10,7 @@
   <body>
     <div class="page-container">
       <!-- Хэдер -->
-      <header class="header" role="banner">
+      <header class="header">
         <div class="container">
           <div class="header__content">
             <h1 class="header__title">Семестровая работа</h1>
@@ -19,11 +19,13 @@
         </div>
       </header>
 
-      <nav class="navigation" role="navigation" aria-label="Основная навигация">
+      <nav class="navigation" aria-label="Основная навигация">
         <div class="container">
           <ul class="navigation-list">
             <li class="navigation-item">
-              <a class="navigation-link" href="index.html" aria-current="page">Главная</a>
+              <a class="navigation-link" href="index.html" aria-current="page"
+                >Главная</a
+              >
             </li>
             <li class="navigation-item">
               <a class="navigation-link" href="pages/projects.html">Проекты</a>
@@ -38,16 +40,18 @@
         </div>
       </nav>
 
-      <main class="content" role="main">
+      <main class="content">
         <div class="container">
           <section class="profile-header" aria-labelledby="author-title">
-              <h2 id="author-title" class="profile-title">Информация об авторе</h2>
-            </section>
+            <h2 id="author-title" class="profile-title">
+              Информация об авторе
+            </h2>
+          </section>
           <section class="profile" aria-labelledby="profile-name">
             <div class="profile-content">
               <div class="profile-image">
                 <picture>
-                  <source srcset="images/photo.jpg" type="image/jpeg">
+                  <source srcset="images/photo.jpg" type="image/jpeg" />
                   <img
                     class="profile-photo"
                     src="images/photo.jpg"
@@ -57,12 +61,17 @@
                 </picture>
               </div>
               <div class="profile-info">
-                <h2 id="profile-name" class="profile-name">Хворостянко Владислав Евгеньевич</h2>
+                <h2 id="profile-name" class="profile-name">
+                  Хворостянко Владислав Евгеньевич
+                </h2>
                 <p class="hero-description">
                   Привет! Я студент Факультета ИПТИП, группа ЭФБО-03-24<br />
                   Увлекаюсь веб-разработкой
                 </p>
-                <button class="button button--primary hero__button" aria-label="Скачать резюме в формате PDF">
+                <button
+                  class="button button--primary hero__button"
+                  aria-label="Скачать резюме в формате PDF"
+                >
                   Скачать резюме
                 </button>
               </div>
@@ -116,14 +125,16 @@
                   Фото-пример приложения из курсовой работы:
                 </h3>
                 <picture>
-                  <source 
+                  <source
                     media="(min-width: 1200px)"
                     srcset="images/card-1280.jpg"
-                    type="image/jpeg">
-                  <source 
+                    type="image/jpeg"
+                  />
+                  <source
                     media="(min-width: 768px)"
                     srcset="images/card-960.jpg"
-                    type="image/jpeg">
+                    type="image/jpeg"
+                  />
                   <img
                     src="images/card-640.jpg"
                     srcset="
@@ -176,7 +187,7 @@
         </div>
       </main>
 
-      <footer class="footer" role="contentinfo">
+      <footer class="footer">
         <div class="container">
           <p class="footer__copyright">&copy; 2025 Портфолио</p>
           <div class="footer__links">

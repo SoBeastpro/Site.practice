@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="page-container">
-    <header class="header" role="banner">
+    <header class="header">
       <div class="container">
         <div class="header__content">
           <h1 class="header__title">Семестровая работа</h1>
@@ -18,7 +18,7 @@
       </div>
     </header>
 
-    <nav class="navigation" role="navigation" aria-label="Основная навигация">
+    <nav class="navigation" aria-label="Основная навигация">
       <div class="container">
         <ul class="navigation-list">
           <li class="navigation-item">
@@ -37,7 +37,7 @@
       </div>
     </nav>
 
-    <main class="content" role="main">
+    <main class="content">
       <div class="container">
         <section class="contacts-section" aria-labelledby="contact-title">
           <h2 id="contact-title" class="section-title">Свяжитесь со мной</h2>
@@ -49,7 +49,7 @@
               
               <div class="form-group">
                 <label for="name">
-                  Имя <span class="required-indicator" aria-label="обязательное поле">*</span>
+                  Имя <span class="required-indicator" role="text" aria-label="обязательное поле">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -58,7 +58,6 @@
                   required 
                   minlength="2" 
                   maxlength="100"
-                  aria-required="true"
                   aria-describedby="name-help name-error"
                   placeholder="Ваше имя"
                   autocomplete="name"
@@ -71,14 +70,13 @@
 
               <div class="form-group">
                 <label for="email">
-                  Email <span class="required-indicator" aria-label="обязательное поле">*</span>
+                  Email <span class="required-indicator" role="text" aria-label="обязательное поле">*</span>
                 </label>
                 <input 
                   type="email" 
                   id="email" 
                   name="email" 
                   required 
-                  aria-required="true"
                   aria-describedby="email-help email-error"
                   placeholder="email@example.com"
                   autocomplete="email"
@@ -91,7 +89,7 @@
 
               <div class="form-group">
                 <label for="message">
-                  Сообщение <span class="required-indicator" aria-label="обязательное поле">*</span>
+                  Сообщение <span class="required-indicator" role="text" aria-label="обязательное поле">*</span>
                 </label>
                 <textarea 
                   id="message" 
@@ -100,7 +98,6 @@
                   required 
                   minlength="10"
                   maxlength="1000"
-                  aria-required="true"
                   aria-describedby="message-help message-error"
                   placeholder="Напишите ваше сообщение..."
                 ></textarea>
@@ -119,8 +116,8 @@
           <!-- Блок контактов -->
           <div class="contact-info-box" role="complementary" aria-labelledby="contact-info-title">
             <h3 id="contact-info-title">Контакты:</h3>
-            <ul class="contact-info-list" role="list">
-              <li role="listitem">
+            <ul class="contact-info-list">
+              <li>
                 <span class="contact-icon" aria-hidden="true">📧</span>
                 <a 
                   href="mailto:vladislav.khvorostyanko@edu.mirea.ru" 
@@ -130,7 +127,7 @@
                   vladislav.khvorostyanko@edu.mirea.ru
                 </a>
               </li>
-              <li role="listitem">
+              <li>
                 <span class="contact-icon" aria-hidden="true">💼</span>
                 <a 
                   href="https://github.com/SoBeastpro" 
@@ -142,7 +139,7 @@
                   GitHub: SoBeastpro
                 </a>
               </li>
-              <li role="listitem">
+              <li>
                 <span class="contact-icon" aria-hidden="true">📍</span>
                 <span class="contact-text">Москва, Россия</span>
               </li>
@@ -152,7 +149,7 @@
       </div>
     </main>
 
-    <footer class="footer" role="contentinfo">
+    <footer class="footer">
       <div class="container">
         <p class="footer__copyright">&copy; 2025 Портфолио</p>
         <div class="footer__links">

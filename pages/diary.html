@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="page-container">
-    <header class="header" role="banner">
+    <header class="header">
       <div class="container">
         <div class="header__content">
           <h1 class="header__title">Семестровая работа</h1>
@@ -18,7 +18,7 @@
       </div>
     </header>
 
-    <nav class="navigation" role="navigation" aria-label="Основная навигация">
+    <nav class="navigation" aria-label="Основная навигация">
       <div class="container">
         <ul class="navigation-list">
           <li class="navigation-item">
@@ -37,7 +37,7 @@
       </div>
     </nav>
 
-    <main class="content" role="main">
+    <main class="content">
       <div class="container">
       <section class="diary-section">
         <h2 class="section-title">Мой учебный прогресс</h2>
@@ -96,27 +96,25 @@
               <legend class="visually-hidden">Информация о записи</legend>
               <div class="form-group">
                 <label for="entryDate">
-                  Дата <span class="required-indicator" aria-label="обязательное поле">*</span>:
+                  Дата <span class="required-indicator" role="text" aria-label="обязательное поле">*</span>:
                 </label>
                 <input 
                   type="date" 
                   id="entryDate" 
                   required
-                  aria-required="true"
                   aria-describedby="date-help"
                 >
                 <div id="date-help" class="form-help-text">Выберите дату выполнения задачи</div>
               </div>
               <div class="form-group">
                 <label for="entryTask">
-                  Задача <span class="required-indicator" aria-label="обязательное поле">*</span>:
+                  Задача <span class="required-indicator" role="text" aria-label="обязательное поле">*</span>:
                 </label>
                 <input 
                   type="text" 
                   id="entryTask" 
                   placeholder="Например: Верстка главной страницы" 
                   required
-                  aria-required="true"
                   aria-describedby="task-help"
                   minlength="3"
                 >
@@ -162,7 +160,7 @@
       </div>
     </main>
 
-    <footer class="footer" role="contentinfo">
+    <footer class="footer">
       <div class="container">
         <p class="footer__copyright">&copy; 2025 Портфолио</p>
         <div class="footer__links">
